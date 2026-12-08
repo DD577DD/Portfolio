@@ -273,8 +273,11 @@ const I18N = {
     "projects.eyebrow": "Projects",
     "projects.heading": "My Projects",
     "projects.view": "View project",
+    "projects.appstore": "View on App Store",
+    "projects.telegram": "Open in Telegram",
     "p1.desc": "A trilingual (Uzbek / Russian / English) website for a kindergarten in Termiz, with daily photos and videos managed through a Telegram bot.",
-    "p2.desc": "A Block Blast-style puzzle game running as a Telegram Mini App, with player accounts, friends and global and country rankings.",
+    "p2.desc": "A Block Blast-style puzzle game for iPhone, with player accounts, friends and global and country rankings.",
+    "p4.desc": "A Telegram bot for playing the Mafia party game with friends in group chats, with day and night phases and secret roles.",
     "p3.desc": "A Telegram bot that uploads, updates and deletes daily videos and photos on a website without redeploying it.",
 
     "footer.rights": "All rights reserved.",
