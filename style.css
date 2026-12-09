@@ -1464,9 +1464,67 @@ html[lang="ru"] .project-title {
   }
 }
 
-/* English only: the menu button sits at the right on phones */
+/* Name on the left of the bar — shown on phones only */
+.nav-brand {
+  display: none;
+}
+
+/* ============================================
+   Phones: solid top bar with the name on the
+   left and the menu button on the right.
+   ============================================ */
 @media (max-width: 720px) {
-  .nav-inner {
-    justify-content: flex-end;
+  .site-nav {
+    top: 10px;
+    padding: 0 10px;
+  }
+
+  .nav-inner,
+  .site-nav.is-scrolled .nav-inner {
+    justify-content: space-between;
+    padding: 6px 6px 6px 18px;
+    background: #0b1530;
+    border-color: rgba(94, 200, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .nav-brand {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .nav-links {
+    background: #0b1530;
+    border-color: rgba(94, 200, 255, 0.2);
+  }
+
+  .nav-link {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Tighter vertical rhythm between sections */
+  .about,
+  .skills,
+  .projects,
+  .education,
+  .certificates,
+  .contact {
+    padding: 3.75rem 0;
+  }
+
+  .hero {
+    padding-bottom: 4rem;
   }
 }

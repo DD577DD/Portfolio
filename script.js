@@ -140,9 +140,16 @@ function init() {
   step(); // if reduced motion is on, this draws a single static frame
 }
 
+// Phones fire "resize" every time the browser's address bar slides in or
+// out while scrolling. Rebuilding the canvas then makes the page stutter
+// and the particles jump, so only rebuild when the width really changes.
+let lastCanvasWidth = window.innerWidth;
 window.addEventListener("resize", () => {
+  const widthChanged = window.innerWidth !== lastCanvasWidth;
+  if (!widthChanged && window.innerHeight <= height) return;
+  lastCanvasWidth = window.innerWidth;
   resizeCanvas();
-  createParticles();
+  if (widthChanged) createParticles();
 });
 
 window.addEventListener("mousemove", (e) => {
@@ -478,6 +485,22 @@ if (navToggle && navLinks) {
   window.addEventListener("resize", () => {
     if (window.innerWidth > 720) closeNav();
   });
+
+  // Tap anywhere outside the menu, or start scrolling, to close it
+  document.addEventListener("click", (e) => {
+    if (!navLinks.classList.contains("is-open")) return;
+    if (navLinks.contains(e.target) || navToggle.contains(e.target)) return;
+    closeNav();
+  });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (navLinks.classList.contains("is-open")) closeNav();
+    },
+    { passive: true }
+  );
+
+  document.querySelector(".nav-brand")?.addEventListener("click", closeNav);
 }
 
 /* ============================================
@@ -528,7 +551,20 @@ function updateNavState() {
   }
 }
 
-window.addEventListener("scroll", updateNavState, { passive: true });
+// Run at most once per frame while scrolling
+let navStateQueued = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (navStateQueued) return;
+    navStateQueued = true;
+    requestAnimationFrame(() => {
+      navStateQueued = false;
+      updateNavState();
+    });
+  },
+  { passive: true }
+);
 window.addEventListener("resize", moveIndicator);
 // Link widths change when the language changes or fonts finish loading
 if ("ResizeObserver" in window && navLinks) {
