@@ -25,6 +25,9 @@
 }
 
 html {
+  /* Hide the browser's scrollbar; the page still scrolls normally */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   scroll-behavior: smooth;
   background-color: #070d1c;
   color-scheme: dark;
@@ -1532,4 +1535,11 @@ html[lang="ru"] .project-title {
   .hero {
     padding-bottom: 4rem;
   }
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
